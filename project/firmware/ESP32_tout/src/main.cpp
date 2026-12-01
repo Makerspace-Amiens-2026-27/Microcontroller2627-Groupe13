@@ -5,19 +5,9 @@
 
 Adafruit_ST7789 tft(&SPI, PIN_TFT_CS, PIN_TFT_DC, PIN_TFT_RESET);
 
-//pour chaque couleur on inverse (par exemple noir est normalement 0x0000, on le remplace par 0xFFFF-0x0000 = 0xFFFF)
-//on fait ça parce que sur l'écran les couleurs étaient inversées
-/*
-#define BLACK    0xFFFF
-#define BLUE     0xFFE0
-#define RED      0x07FF
-#define GREEN    0xF81F
-#define CYAN     0xF800
-#define MAGENTA  0x07E0
-#define YELLOW   0x001F 
-#define WHITE    0x0000
-*/
-//deuxième solution : on inverse l'affichage avec tft.invertDisplay(false); dans le setup()
+constexpr int PRESSED_LEVEL = LOW;           // niveau lu quand on appuie (étape 1)
+constexpr unsigned long DEBOUNCE_MS = 30;
+
 #define BLACK    0x0000
 #define BLUE     0x001F
 #define RED      0xF800
@@ -27,7 +17,65 @@ Adafruit_ST7789 tft(&SPI, PIN_TFT_CS, PIN_TFT_DC, PIN_TFT_RESET);
 #define YELLOW   0xFFE0 
 #define WHITE    0xFFFF
 
+struct Button {
+    int pin;
+    int stableLevel;              // dernier niveau confirmé
+    int lastRead;                 // dernière lecture brute
+    unsigned long lastChangeMs;   // date du dernier mouvement du signal
+};
+
+Button button = {PIN_BUTTON, !PRESSED_LEVEL, !PRESSED_LEVEL, 0};
+
+constexpr uint32_t FRAME_TIME_MS = 16;
+
+float dotX = 120, dotY = 160;   // position calculée
+int drawnX = 120, drawnY = 160; // position affichée
+
+constexpr int JOYSTICK_DEADZONE = 300;
+int joystickCenterX = 2048;
+
+void calibrateJoystick() {
+    long sum = 0;
+    for (int i = 0; i < 16; i++) {
+        sum += analogRead(PIN_JOYSTICK_X);
+        delay(2);
+    }
+    joystickCenterX = sum / 16;
+}
+
+// Renvoie true une seule fois par appui, au moment où il est confirmé
+bool justPressed(Button& b) {
+    int level = digitalRead(b.pin);
+    if (level != b.lastRead) {         // le signal bouge : rebond ou vrai changement
+        b.lastRead = level;
+        b.lastChangeMs = millis();
+    }
+    if (millis() - b.lastChangeMs > DEBOUNCE_MS && level != b.stableLevel) {
+        b.stableLevel = level;         // stable depuis 30 ms : changement confirmé
+        return level == PRESSED_LEVEL; // vrai sur l'appui, faux sur le relâchement
+    }
+    return false;
+}
+
+// Convertit une lecture brute (0..4095) en valeur entre -1.0 et +1.0
+float normalizeJoystick(int raw, int center) {
+    int offset = raw - center;
+    if (abs(offset) < JOYSTICK_DEADZONE) {
+        return 0.0f;
+    }
+    int range = (offset > 0) ? (4095 - center) : center;
+    return constrain((float)offset / range, -1.0f, 1.0f);
+}
+
 void setup() {
+    //partie joystick
+    Serial.begin(115200);
+    pinMode(PIN_JOYSTICK_SELECT, INPUT_PULLUP);
+    pinMode(PIN_BUTTON, INPUT_PULLUP);
+    analogReadResolution(12);  // lectures entre 0 et 4095
+    calibrateJoystick();
+
+    //partie ecran
     SPI.begin(PIN_TFT_SCK, -1, PIN_TFT_MOSI, PIN_TFT_CS);  // pas de MISO
     tft.init(240, 320, SPI_MODE3);
     tft.invertDisplay(false);
@@ -43,4 +91,30 @@ void setup() {
     tft.fillCircle(120, 250, 20, YELLOW);    // disque
 }
 
-void loop() {}
+
+
+void loop() {
+    static uint32_t lastFrameMs = 0;
+    uint32_t nowMs = millis();
+    if (nowMs - lastFrameMs < FRAME_TIME_MS) {
+        return;
+    }
+    lastFrameMs = nowMs;
+
+    // 1. Lire
+    float x = normalizeJoystick(analogRead(PIN_JOYSTICK_X), joystickCenterX);
+    bool beep = justPressed(button);
+
+    // 2. Calculer
+    dotX = constrain(dotX + x * 4.0f, 0.0f, 235.0f);
+    if (beep) {
+        tone(PIN_BUZZER, 880, 50);
+    }
+
+    // 3. Afficher : effacer l'ancien point, dessiner le nouveau
+    if ((int)dotX != drawnX) {
+        tft.fillRect(drawnX, drawnY, 5, 5, ST77XX_BLACK);
+        drawnX = (int)dotX;
+        tft.fillRect(drawnX, drawnY, 5, 5, ST77XX_WHITE);
+    }
+}
