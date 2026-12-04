@@ -1,8 +1,7 @@
 ---
 layout: default
-title: Carte principale
-parent: Électronique
-grand_parent: Conception
+title: Carte électronique
+parent: Conception
 nav_order: 1
 ---
 
