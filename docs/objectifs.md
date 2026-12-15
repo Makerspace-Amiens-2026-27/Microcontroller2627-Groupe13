@@ -12,7 +12,7 @@ Le projet consiste à concevoir une console de jeu basée sur un microcontrôleu
 
 ## Problème et public cible
 
-La console doit permettre de jouer à Pong avec des commandes physiques et un écran intégré, dans le format d'une console tenue à deux mains.
+La console doit permettre de jouer à Pong avec des commandes physiques et un écran intégré, dans le format d'une console tenue à deux mains. Des fonctions additionnelles peuvent être ajoutés comme la possibilité de connecter des téléphones via un software de manettes virtuelles.
 
 ## Cahier des charges
 
@@ -21,12 +21,12 @@ Les exigences de conception de la carte sont reprises du [cahier des charges de 
 | Fonction | Critère | Niveau attendu | Flexibilité |
 |---|---|---|---|
 | FP1 : jouer à Pong | Le jeu s'affiche sur un écran TFT SPI et répond aux commandes des joueurs | Code compatible avec les composants et le brochage ci-dessous | F0 |
-| FP2 : commander le joueur 1 | Joystick analogique SparkFun | Axes X/Y sur D0/D1 et bouton du joystick sur D2 | F0 |
-| FP3 : commander le joueur 2 | Deux boutons poussoirs CMS 6 × 6 mm | SW1 sur D5 et SW2 sur D6, chacun relié vers GND | F0 |
+| FP2 : commandes joueur vs IA | Joystick analogique + boutons| Axes X/Y sur D0/D1 et bouton du joystick sur D2 | F0 |
+| FP3 : commandes 2 joueurs | Joystick pour le joueur 1 et les deux boutons pour le joueur 2 | SW1 sur D5 et SW2 sur D6, chacun relié vers GND | F0 |
 | FP4 : afficher le jeu | Écran TFT SPI avec connecteur 1 × 14 au pas de 2,54 mm | Brochage conforme au tableau ci-dessous | F0 |
-| FC1 : exécuter le jeu | Microcontrôleur Seeed Studio XIAO ESP32S3 sur barrettes | Fonctionner avec le code du TD2 sans modifier le brochage | F0 |
-| FC2 : alimenter la console | Alimentation par USB-C de la XIAO, distribuée en 3,3 V | Joystick alimenté en 3,3 V ; découplage prévu | F0 |
-| FC3 : protéger et compléter les entrées/sorties | D6 protégée contre un appui pendant l'émission UART au démarrage ; boutons utilisant les résistances de tirage internes ; résistances de tirage I2C, résistance série de LED et condensateurs de découplage prévus et justifiés | Choix et valeurs documentés dans le schéma | F0 |
+| FC1 : exécuter le jeu | Microcontrôleur Seeed Studio XIAO ESP32S3 sur barrettes | Fonctionner avec les différents programmes | F0 |
+| FC2 : alimenter la console | Alimentation par USB-C directement à l'ESP32 (pas d'alimentation externe), distribuée en 3,3 V | Joystick alimenté en 3,3 V ; condensateur de découplage prévu | F0 |
+| FC3 : protéger et compléter les entrées/sorties | D6 protégée contre un appui pendant l'émission UART au démarrage ; boutons utilisant les résistances de tirage internes de l'ESP ; résistances de tirage I2C, résistance série de LED et condensateurs de découplage prévus et justifiés | Choix et valeurs documentés dans le schéma | F0 |
 | FC4 : proposer une extension | Connecteur I2C 4 broches | 3V3, SDA (D3), SCL (D4), GND ; résistances de tirage prévues | F1 |
 | FC5 : indiquer l'alimentation | LED témoin | LED allumée lorsque la carte est alimentée, avec résistance série adaptée à un courant de quelques mA sous 3,3 V | F1 |
 | FC6 : respecter l'encombrement | Dimensions du PCB | 90 × 50 mm | F0 |
