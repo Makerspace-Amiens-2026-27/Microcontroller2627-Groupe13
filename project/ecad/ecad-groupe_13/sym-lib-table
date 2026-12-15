@@ -1,0 +1,9 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "Espressif") (type "KiCad") (uri "C:/Users/emric/Desktop/Étude/2026-2027/Microcontroleur/kicad-libraries-main-ESP32/kicad-libraries-main/symbols/Espressif.kicad_sym") (options "") (descr ""))
+	(lib (name "XIAO-ESP32S3-Plus") (type "KiCad") (uri "C:/Users/emric/Desktop/Étude/2026-2027/Microcontroleur/xiao s3plus/XIAO_Series_SCH_Symbols/Seeed_Studio_XIAO_Series.kicad_sym") (options "") (descr ""))
+	(lib (name "Seeed_Studio_XIAO_Series") (type "KiCad") (uri "C:/Users/emric/Desktop/Étude/2026-2027/Microcontroleur/Seeed Studio XIAO ESP32S3 Plus KiCAD Library 2/MOUDLE-SEEEDUINO-XIAO-ESP32S3-Plus.kicad_sym") (options "") (descr ""))
+	(lib (name "makerspace-unilasalle") (type "KiCad") (uri "C:/Users/emric/Desktop/Étude/2026-2027/Microcontroleur/kicad-library-main/kicad-library-main/symbol/makerspace-unilasalle.kicad_sym") (options "") (descr ""))
+	(lib (name "Joystick") (type "KiCad") (uri "C:/Users/emric/Desktop/Étude/2026-2027/Microcontroleur/kicad-library-main/kicad-library-main/symbol/Joystick.kicad_sym") (options "") (descr ""))
+	(lib (name "XIAO-ESP32-S3-SMD") (type "KiCad") (uri "C:/Users/emric/Desktop/Étude/2026-2027/Microcontroleur/kicad-library-main/kicad-library-main/symbol/XIAO-ESP32-S3-SMD.kicad_sym") (options "") (descr ""))
+)
