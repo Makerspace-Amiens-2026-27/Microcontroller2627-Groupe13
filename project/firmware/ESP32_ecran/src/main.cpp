@@ -34,13 +34,20 @@ void setup() {
     tft.setRotation(2);                                     // portrait
     tft.fillScreen(BLACK);
 
-    tft.setTextSize(4);
-    tft.setTextColor(WHITE);
-    tft.setCursor(72, 40);
-    tft.print("PONG");
+    tft.setTextSize(10);
+    tft.setTextColor(RED);
+    tft.setCursor(0, 74);
+    tft.print("GAME");
 
-    tft.drawRect(20, 120, 200, 60, WHITE);   // rectangle
-    tft.fillCircle(120, 250, 20, YELLOW);    // disque
+    tft.setCursor(0, 164);
+    tft.print("OVER");
+
+    tft.setTextSize(2);
+    tft.setCursor(53, 263);
+    tft.setTextColor(BLUE);
+    tft.print("appuyez sur");
+    tft.setCursor(65, 300);
+    tft.print("le joystick");
 }
 
 void loop() {}
