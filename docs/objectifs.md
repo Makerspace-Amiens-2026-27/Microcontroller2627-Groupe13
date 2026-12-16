@@ -51,5 +51,3 @@ Les exigences de conception de la carte sont reprises du [cahier des charges de 
 | D10 | Écran : MOSI |
 
 Le connecteur de l'écran suit le brochage du module TFT SPI 14 broches : VCC vers 3V3, GND vers GND, CS vers GND, RESET vers D7, DC vers D8, SDI/MOSI vers D10, SCK vers D9 et LED vers 3V3. SDO/MISO et les broches tactiles ne sont pas connectés.
-
-**Écart constaté pendant le projet :** le cahier des charges lié impose deux couches, mais la validation du 1er décembre a demandé une reprise en une couche. La carte finale réalisée et validée le 3 décembre est en une seule couche ; cette différence est conservée ici pour distinguer l'exigence publiée du résultat validé.

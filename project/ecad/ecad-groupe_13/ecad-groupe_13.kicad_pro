@@ -487,7 +487,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "Projet - Groupe 13.kicad_pro",
+    "filename": "ecad-groupe_13.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -642,18 +642,18 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "Projet - Groupe 13.kicad_sch",
-        "name": "Projet - Groupe 13",
+        "filename": "ecad-groupe_13.kicad_sch",
+        "name": "ecad-groupe_13",
         "uuid": "34094e42-22e2-46e9-bd4d-6638518f0400"
       }
     ],
-    "used_designators": "C1,J2",
+    "used_designators": "",
     "variants": []
   },
   "sheets": [
     [
       "34094e42-22e2-46e9-bd4d-6638518f0400",
-      "Projet - Groupe 13"
+      "ecad-groupe_13"
     ]
   ],
   "text_variables": {},
